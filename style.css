@@ -394,6 +394,12 @@ footer {
   font-size: 1rem;
 }
 
+.disclaimer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
 .sources ul {
   list-style: none;
 }
