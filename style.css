@@ -244,7 +244,7 @@ h3 {
   aspect-ratio: 4 / 3;
 }
 
-.shots img:first-child {
+.shots > img:first-child {
   grid-row: span 2;
   aspect-ratio: auto;
 }
@@ -253,7 +253,7 @@ h3 {
   aspect-ratio: 1;
 }
 
-.shots-wide img:first-child {
+.shots-wide > img:first-child {
   grid-row: auto;
   grid-column: 1 / -1;
   aspect-ratio: 3 / 2;
@@ -321,6 +321,30 @@ figcaption {
   color: #fff;
   font-size: 1rem;
   line-height: 1.5;
+}
+
+.shots figure {
+  position: relative;
+}
+
+.shots .info {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0.5rem;
+}
+
+.shots .info button {
+  display: block;
+  margin: 0;
+}
+
+.shots .info-text {
+  top: auto;
+  bottom: 100%;
+  width: max-content;
+  max-width: min(18rem, calc(50vw - 2.75rem));
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
 }
 
 .info button[aria-expanded="true"] + .info-text {

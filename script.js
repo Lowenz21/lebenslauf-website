@@ -20,24 +20,26 @@ window.addEventListener("scroll", markCurrentSection, { passive: true });
 window.addEventListener("resize", markCurrentSection);
 markCurrentSection();
 
-const infoButton = document.querySelector(".info button");
+const infoButtons = document.querySelectorAll(".info button");
 
-function setInfoOpen(open) {
-  infoButton.setAttribute("aria-expanded", String(open));
+function openOnly(button) {
+  infoButtons.forEach((other) => other.setAttribute("aria-expanded", String(other === button)));
 }
 
-infoButton.addEventListener("click", () => {
-  setInfoOpen(infoButton.getAttribute("aria-expanded") !== "true");
+infoButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    openOnly(button.getAttribute("aria-expanded") === "true" ? null : button);
+  });
 });
 
 document.addEventListener("click", (event) => {
   if (!event.target.closest(".info")) {
-    setInfoOpen(false);
+    openOnly(null);
   }
 });
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
-    setInfoOpen(false);
+    openOnly(null);
   }
 });
