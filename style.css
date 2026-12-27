@@ -180,25 +180,78 @@ h3 {
   border-radius: 6px;
 }
 
-.gallery {
+.tags a {
+  display: block;
+  margin: -0.25rem -0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 5px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.tags a::after,
+.timeline a::after {
+  content: " ↗" / "";
+  color: var(--accent);
+}
+
+.tags a:hover,
+.tags a:focus-visible {
+  background: var(--accent);
+  color: #fff;
+}
+
+.tags a:hover::after,
+.tags a:focus-visible::after {
+  color: #fff;
+}
+
+.timeline a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.timeline a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.topics {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.shots {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem 1rem;
-  list-style: none;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
 }
 
-.gallery h3 {
-  hyphens: auto;
-}
-
-.gallery img {
+.shots img,
+.clip img,
+.clip video {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   object-fit: cover;
-  margin-bottom: 0.75rem;
   border-radius: 10px;
+}
+
+.shots img {
+  aspect-ratio: 4 / 3;
+}
+
+.shots img:first-child {
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+
+.clip {
+  aspect-ratio: 16 / 9;
+  margin-top: 0.75rem;
 }
 
 .social-bar {
@@ -226,6 +279,24 @@ h3 {
   object-fit: contain;
 }
 
+footer {
+  padding: 2.5rem 0;
+  background: #f3f7fa;
+  font-size: 1rem;
+}
+
+.sources ul {
+  list-style: none;
+}
+
+.sources a {
+  color: var(--dark);
+}
+
+.sources a:hover {
+  color: var(--accent);
+}
+
 @media (min-width: 45rem) {
   .nav ul {
     gap: 2.5rem;
@@ -240,12 +311,8 @@ h3 {
     width: 19rem;
   }
 
-  .gallery {
-    gap: 2rem 1.5rem;
-  }
-
   .groups {
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
   }
 }
 
@@ -254,7 +321,7 @@ h3 {
     scroll-behavior: auto;
   }
 
-  .social-bar a {
-    transition: none;
+  a {
+    transition: none !important;
   }
 }
