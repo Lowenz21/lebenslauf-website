@@ -1,0 +1,21 @@
+const links = [...document.querySelectorAll(".nav a")];
+const sections = links.map((link) => document.querySelector(link.hash));
+
+function markCurrentSection() {
+  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  const current = atBottom
+    ? sections.length - 1
+    : sections.findLastIndex((section) => section.getBoundingClientRect().top <= window.innerHeight * 0.4);
+
+  links.forEach((link, index) => {
+    if (index === current) {
+      link.setAttribute("aria-current", "true");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+}
+
+window.addEventListener("scroll", markCurrentSection, { passive: true });
+window.addEventListener("resize", markCurrentSection);
+markCurrentSection();
