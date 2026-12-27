@@ -244,8 +244,11 @@ h3 {
   aspect-ratio: 4 / 3;
 }
 
-.shots > img:first-child {
+.shots > :first-child {
   grid-row: span 2;
+}
+
+.shots > :first-child img {
   aspect-ratio: auto;
 }
 
@@ -253,9 +256,12 @@ h3 {
   aspect-ratio: 1;
 }
 
-.shots-wide > img:first-child {
+.shots-wide > :first-child {
   grid-row: auto;
   grid-column: 1 / -1;
+}
+
+.shots-wide > :first-child img {
   aspect-ratio: 3 / 2;
 }
 
@@ -276,7 +282,7 @@ h3 {
   background: var(--dark);
 }
 
-.clip figure {
+.clip figure:first-child {
   max-width: 18rem;
 }
 
@@ -323,22 +329,22 @@ figcaption {
   line-height: 1.5;
 }
 
-.shots figure {
+.photo {
   position: relative;
 }
 
-.shots .info {
+.photo .info {
   position: absolute;
   bottom: 0.5rem;
   left: 0.5rem;
 }
 
-.shots .info button {
+.photo .info button {
   display: block;
   margin: 0;
 }
 
-.shots .info-text {
+.photo .info-text {
   top: auto;
   bottom: 100%;
   width: max-content;
