@@ -64,7 +64,7 @@ h1 {
 .nav {
   position: sticky;
   top: 0;
-  z-index: 1;
+  z-index: 2;
   background: #fff;
   border-bottom: 1px solid var(--line);
 }
@@ -249,9 +249,88 @@ h3 {
   aspect-ratio: auto;
 }
 
+.shots-wide img {
+  aspect-ratio: 1;
+}
+
+.shots-wide img:first-child {
+  grid-row: auto;
+  grid-column: 1 / -1;
+  aspect-ratio: 3 / 2;
+}
+
 .clip {
-  aspect-ratio: 16 / 9;
+  display: grid;
+  align-items: start;
+  gap: 0.75rem;
   margin-top: 0.75rem;
+}
+
+.clip img {
+  height: auto;
+}
+
+.clip video {
+  height: auto;
+  aspect-ratio: 9 / 16;
+  background: var(--dark);
+}
+
+.clip figure {
+  max-width: 18rem;
+}
+
+figcaption {
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.info button {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-left: 0.25rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--accent);
+  font: 700 1rem/1 Georgia, serif;
+  cursor: pointer;
+}
+
+.info button:hover,
+.info button[aria-expanded="true"] {
+  background: var(--accent);
+  color: #fff;
+}
+
+.info button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.info-text {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1;
+  width: min(26rem, calc(100vw - 2.5rem));
+  padding: 1rem;
+  border-radius: 10px;
+  background: var(--dark);
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.info button[aria-expanded="true"] + .info-text {
+  display: block;
+}
+
+@media (hover: hover) {
+  .info:hover .info-text {
+    display: block;
+  }
 }
 
 .social-bar {
@@ -309,6 +388,10 @@ footer {
 
   .hero img {
     width: 19rem;
+  }
+
+  .clip {
+    grid-template-columns: 0.5625fr 1.9033fr;
   }
 
   .groups {
